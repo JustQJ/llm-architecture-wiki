@@ -42,6 +42,9 @@ REPO_MAP = {
     "kimi-k3": ["moonshotai/Kimi-K3", "moonshotai/Kimi-K3-BF16"],
     "minimax-m3": ["MiniMaxAI/MiniMax-M3", "MiniMaxAI/MiniMax-M3-MXFP8"],
     "minimax-m3.1-flash": ["MiniMaxAI/MiniMax-M3.1-Flash"],
+    "qwen4-35b-a3b": ["Qwen/Qwen4-35B-A3B", "Qwen/Qwen4-35B-A3B-FP8"],
+    "hy4": ["tencent/Hy4", "tencent/Hy4-FP8", "tencent/Hy4-base"],
+    "hy4-flash": ["tencent/Hy4-flash", "tencent/Hy4-flash-FP8", "tencent/Hy4-flash-base"],
 }
 
 
@@ -79,6 +82,11 @@ def dtype_label(cfg):
             return "MXFP4"
         if "mxfp8" in str(fmt) or "modelopt" in str(fmt) and nb == 8:
             return "MXFP8"
+        if fmt == "float-quantized":
+            groups = q.get("config_groups") or {}
+            weights = [group.get("weights") or {} for group in groups.values()]
+            if weights and all(w.get("num_bits") == 8 and w.get("type") == "float" for w in weights):
+                return "FP8"
         if str(fmt) in ("fp8", "compressed-tensors", "float8") or (
             str(fmt) == "compressed-tensors" and nb == 8
         ):
@@ -90,6 +98,8 @@ def dtype_label(cfg):
     if isinstance(tc, dict) and tc.get("quantization_config"):
         return dtype_label(tc)
     dt = cfg.get("dtype") or cfg.get("torch_dtype") or ""
+    if not dt and isinstance(tc, dict):
+        return dtype_label(tc)
     return {"bfloat16": "BF16", "float16": "FP16", "float32": "FP32", "float8": "FP8"}.get(dt, str(dt) or "?")
 
 

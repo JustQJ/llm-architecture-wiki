@@ -12,8 +12,8 @@
 | MLA | `kv_lora_rank + qk_rope_head_dim`（latent） | K/V 压缩进单一 latent 向量 | DeepSeek-V3 / Kimi-K2（576）、GLM-5（576）、Hunyuan Hy4（576） |
 | **MLA 不吸收（K3 式）** | `(d_k + d_v) × H`（per-head 展开） | 放弃权重吸收，cache 直接存展开 K/V | Kimi-K3（30,720/层/token） |
 | **单流 KV（V4 式）** | `1 × 512`（+ 分组低秩 O 侧） | 一份 512 维共享 KV 流 + CSA/HCA/SWA 层型 | DeepSeek-V4-Pro/Flash |
-| DSA / NSA / MSA / QSA | 同底座（MLA/GQA），**计算稀疏化** | indexer 选 top-k token/block 参与注意力 | DeepSeek-V3.2/V4（top-2048→512）、GLM-5（2048）、Hy4（2048）、MiniMax-M3（block）、Qwen Flash-Next（block） |
-| 线性注意力 | 固定大小 state（与序列长度无关） | RNN 式状态递推 | Qwen3.5/3.8 全系（GDN）、Kimi-K3（KDA）、GLM-5.3-Flash（KDA） |
+| DSA / NSA / MSA / QSA | 同底座（MLA/GQA），**计算稀疏化** | indexer 选 top-k token/block 参与注意力 | DeepSeek-V3.2/V4、GLM-5、Hy4、MiniMax-M3、Qwen4（QSA）、Hy4 flash（IndexPool） |
+| 线性注意力 | 固定大小 state（与序列长度无关） | RNN 式状态递推 | Qwen3.5/3.8/4（GDN）、Kimi-K3（KDA）、GLM-5.3-Flash（KDA） |
 
 以 2026-10 旗舰为例（BF16 口径，全模型每 token，混合模型另计固定 state）：
 
@@ -44,8 +44,10 @@ flowchart LR
 | 派系 | 选择粒度 | 代表 | indexer 结构 |
 | --- | --- | --- | --- |
 | **token 级**（DSA 原教旨） | 每 query 选 top-k 单 token（2048→512 递减） | DeepSeek-V3.2（64×128）、GLM-5（32×128）、Hy4（IndexCache） | 小 MLP + RoPE，全层共享头 |
-| **块级**（MSA/QSA） | 选 top-k 个 block（128/4 token 块）+ local block | MiniMax-M3（Top-16×128 block）、Qwen Flash-Next（QSA，budget 2048 = Top-512×4） | 块内 max 池化打分，exp-free top-k |
-| **层间复用**（IndexShare/CSA2） | 每 N 层算一次 top-k，中间层复用 | GLM-5.2（每 4 层）、Hy4（每 5 层）、V4.1（CSA2 Full/Reindex/Reuse 三模式） | 把 indexer 计算摊薄到 1/N |
+| **块级**（MSA/QSA/IndexPool） | 选 top-k 个 token 块 | MiniMax-M3（Top-16×128）、[Qwen4](/qwen/qwen4-35b-a3b/) 与 [Hy4 flash](/hunyuan/hy4-flash/)（Top-512×4） | QSA 使用块内 key 均值，IndexPool 使用门控池化 |
+| **层间复用**（IndexShare/CSA2） | 全索引层计算 top-k，中间层复用 | GLM-5.2（每 4 层）、[Hy4](/hunyuan/hy4/)（第 0、1 层，此后每隔 4 层）、V4.1（CSA2 Full/Reindex/Reuse 三模式） | 同一索引选择供多层使用 |
+
+Qwen4-35B-A3B 用 **30 层 GDN + 10 层 QSA** 兼顾固定大小的递推状态与长程检索。Hy4 flash 用 **30 层 512-token 滑窗 + 12 层 IndexPool**，由滑窗层处理局部依赖、稀疏层处理长程检索。[Qwen4-35B-A3B](/qwen/qwen4-35b-a3b/) · [Hy4 flash](/hunyuan/hy4-flash/)
 
 常配可学习 sink token / local block 兜底。效果：长上下文注意力 FLOPs 与访存从 O(S) 降到 O(k)。**indexer 自身的 cache 是隐藏成本**（V3.2 的 indexer key cache 是 MLA latent 的 14 倍，需 FP8 缓解）。
 

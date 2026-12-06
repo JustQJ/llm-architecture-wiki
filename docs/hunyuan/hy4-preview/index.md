@@ -4,6 +4,8 @@
 
 腾讯混元第四代旗舰的 preview 版本：78 层（Layer 0 Dense，其余 77 层 MoE：256 路由 + 1 共享专家，Top-8）。注意力侧首次放弃前代 GQA，改用 **Gated MLA（低秩 KV 压缩 + elementwise 门控 + learnable sink）+ DSA 稀疏注意力**（每 query 仅 top-2048 token，IndexCache 跨层索引复用），残差通路为 iHC 多残差流，原生 1M 上下文；另含 1 层约 10B 的 MTP 草稿层（不计入 770B/49B 主干口径）。2026-08-27 上线 HF（preview），官网公告 2026-09-21。
 
+[Hy4 正式版](/hunyuan/hy4/) 于 2026 年 11 月开放权重，在同一文本主干上加入视觉输入和 DFly2。轻量型号见 [Hy4 flash](/hunyuan/hy4-flash/)。
+
 ## 规格总览
 
 以下数值除注明外均取自 [HF config.json](https://huggingface.co/tencent/Hy4-preview/raw/main/config.json)（本地快照 `data/models/raw/hy4-preview.json`）；参数规模与部署数字来自官方模型卡 / transformers 文档 / SGLang cookbook，标注「推算」的为算术推导。
@@ -69,7 +71,7 @@ flowchart LR
 
 - **MLA 压缩路径**：Q 侧先压到 2048 再上投影 64 个 head（每 head 192 nope + 64 rope）；KV 侧整序列压成 512 维 latent `c_kv`，RoPE 分量单独 64 维——KV Cache 与 head 数无关，每层每 token 只存 576 个元素。维度比 DeepSeek-V3（512+64 但 nope 128 / v 128）明显更宽：nope 192、v_head 256。
 - **KV Cache（BF16）**：`576 × 78 层 × 2B ≈ 88 KiB/token`；叠加 DSA 的 FP8 索引缓存后，SGLang cookbook 总口径 **≈ 95 KiB/token**。单条 1M token 序列 KV Cache 约 100 GB（推算）——Hy4 长上下文部署的主要显存开销。
-- **DSA 稀疏检索**：每个 query 只对 indexer 选出的 top-2048 token 计算注意力；indexer 是 32 head × 128 维的轻量打分器。full 层约每 5 层一次（间隔 4），中间层免费复用。
+- **DSA 稀疏检索**：每个 query 只对 indexer 选出的 top-2048 token 计算注意力；indexer 是 32 head × 128 维的打分器。第 0、1 层和此后每隔 4 层计算索引，其余层复用。
 - **Gated MLA 与 sink**：注意力输出过 fp32 的逐通道 sigmoid 门控；每个 head 有可学习 sink logit 参与 softmax 但不贡献 value（GPT-OSS 式，`learnable_sink: true`）。
 
 ## MoE：256 + 1 专家

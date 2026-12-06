@@ -26,7 +26,6 @@ flowchart LR
 | [GLM-4.5](/glm/glm-4.5/) | 160 | 8 | 1 | sigmoid + bias | aux-free | 无组内筛选 |
 | [Kimi-K2](/kimi/kimi-k2/) | 384 | 8 | 1 | sigmoid + bias | aux-free | 无组内筛选 |
 | [MiniMax-M2](/minimax/minimax-m2/) | 256 | 8 | 无 | sigmoid + bias | aux-free | 全层 MoE，无 Dense 前置层 |
-| Hunyuan Hy4 | 256 | 8 | 1 | sigmoid（config 无 bias 字段） | — | 首层 Dense，其余 MoE |
 
 ### 2026 世代
 
@@ -36,7 +35,10 @@ flowchart LR
 | [GLM-5.3](/glm/glm-5.3/) | 256 | 8 | 1 | sigmoid + bias（延续） | BF16（router fp32） | 与 4.5 相同；5.3-Flash 为 288+1 |
 | [Kimi-K3](/kimi/kimi-k3/) | **896** | **16** | **2** | sigmoid + noaux_tc | **MXFP4** | **LatentMoE**：共享投影把路由专家放进 3584 维 latent 空间（每专家 33M） |
 | [MiniMax-M3](/minimax/minimax-m3/) | 128 | 4 | 1 | sigmoid + bias | BF16（M3.1 QAT MXFP8） | **反转细粒度趋势**：少而宽（专家 dim 3072） |
-| [Hunyuan Hy3](/hunyuan/hy3/) | 192 | 8 | 1 | sigmoid + bias | BF16（另有 FP8 版） | 末代 GQA 旗舰，scaling 2.826；[Hy4](/hunyuan/hy4-preview/) 同路线（256+1，config 无 bias 字段） |
+| [Hunyuan Hy3](/hunyuan/hy3/) | 192 | 8 | 1 | sigmoid + bias | BF16（另有 FP8 版） | scaling 2.826 |
+| [Hunyuan Hy4](/hunyuan/hy4/) | 256 | 8 | 1 | sigmoid | BF16（另有 FP8 版） | 首层 Dense，scaling 2.827 |
+| [Hunyuan Hy4 flash](/hunyuan/hy4-flash/) | 512 | 16 | 1 | sigmoid + bias | BF16（另有 FP8 版） | LatentMoE，scaling 3.998 |
+| [Qwen4-35B-A3B](/qwen/qwen4-35b-a3b/) | 256 | 8 | 1 | softmax + 归一化 | BF16（另有 FP8 版） | 专家 intermediate 512，各层均含 MoE |
 | [DeepSeek-V4-Pro](/deepseek/deepseek-v4/) | 384 | 6 | 1 | **sqrtsoftplus + noaux_tc** | **FP4** | **前 3 层 hash_moe**（冻结 token-id→专家查表，零路由计算） |
 
 > 路由三派：**softmax 派**（Qwen，权重天然归一化）· **sigmoid + bias 派**（DeepSeek 系，sigmoid 分数 + 选择性 bias，bias 不进门控值，被 GLM / Kimi / MiniMax / Hunyuan 继承）· **sqrtsoftplus 派**（DeepSeek-V4，`√ln(1+eˣ)`，分数更平缓 + 同样 aux-free）。

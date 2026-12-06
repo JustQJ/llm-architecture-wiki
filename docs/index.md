@@ -16,7 +16,7 @@ hero:
 features:
   - icon: 🧭
     title: Qwen（阿里）
-    details: GQA → Qwen3 全面 MoE → Qwen3.5 起混合线性注意力铺满全家族，2.4T-A95B 旗舰
+    details: GQA → 混合线性注意力 → Qwen4-35B-A3B 开放权重，QSA、门控残差与 n-gram PLE
     link: /qwen/
   - icon: 🐋
     title: DeepSeek（深度求索）
@@ -36,7 +36,7 @@ features:
     link: /minimax/
   - icon: 🌊
     title: Hunyuan（腾讯）
-    details: Hy3 末代 GQA 旗舰（295B/A21B）→ Hy4 一步切换 Gated MLA + DSA + iHC，1M 上下文
+    details: Hy4 正式版加入视觉和 DFly2，Hy4 flash 采用 IndexPool + 滑窗、LatentMoE 与 Engram
     link: /hunyuan/
   - icon: 🧩
     title: Attention 变体

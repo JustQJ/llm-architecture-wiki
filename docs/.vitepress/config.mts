@@ -74,7 +74,8 @@ export default withMermaid(
               { text: 'Qwen3.5 系列', link: '/qwen/qwen3.5/' },
               { text: 'Qwen3.6', link: '/qwen/qwen3.6/' },
               { text: 'Qwen3.8（2.4T-A95B）', link: '/qwen/qwen3.8/' },
-              { text: 'Qwen3.8-Flash-Next', link: '/qwen/qwen3.8-flash-next/' }
+              { text: 'Qwen3.8-Flash-Next', link: '/qwen/qwen3.8-flash-next/' },
+              { text: 'Qwen4-35B-A3B', link: '/qwen/qwen4-35b-a3b/' }
             ]
           }
         ],
@@ -128,7 +129,9 @@ export default withMermaid(
             items: [
               { text: '架构总览', link: '/hunyuan/' },
               { text: 'Hunyuan Hy3', link: '/hunyuan/hy3/' },
-              { text: 'Hunyuan Hy4-Preview', link: '/hunyuan/hy4-preview/' }
+              { text: 'Hunyuan Hy4-Preview', link: '/hunyuan/hy4-preview/' },
+              { text: 'Hunyuan Hy4', link: '/hunyuan/hy4/' },
+              { text: 'Hunyuan Hy4 flash', link: '/hunyuan/hy4-flash/' }
             ]
           }
         ],

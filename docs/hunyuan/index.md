@@ -1,6 +1,6 @@
 # Hunyuan 架构总览
 
-腾讯混元文本线：Hunyuan-Large（2024）试水超大规模 MoE（GQA + CLA）→ Hunyuan-A13B（2025-06）轻量稀疏激活 + 中小 Dense 家族 → **Hy3**（2026-07）上一代范式的高完成度收官（GQA + sigmoid 路由 + MTP，295B/A21B）→ **Hy4-preview**（2026-08）直接切换到 Gated MLA + DSA 稀疏注意力 + iHC 残差的前沿组合，原生 1M 上下文——两个月内的单代际最大跳跃。均 Apache-2.0 开源。
+腾讯混元语言模型主线从 Hunyuan-Large、Hy3 的 GQA 转向 Hy4 的 Gated MLA + DSA + iHC。11 月开放权重的 **Hy4 正式版**加入视觉编码器和 DFly2，**Hy4 flash** 再引入 IndexPool 与滑窗混排、LatentMoE 和 Engram。两款均支持 1M 上下文，采用 Tencent Hy License。
 
 ## 系列与演进
 
@@ -13,17 +13,20 @@
 | [Hy3](/hunyuan/hy3/) | 2026-07（Preview 2026-04） | **295B A21B**（+MTP 3.8B） | **末代 GQA 旗舰**：64Q/8KV + QK-Norm，192+1 专家 Top-8（sigmoid + bias），256K，KV 320 KiB/token |
 | [Hy4-preview](/hunyuan/hy4-preview/) | 2026-08（HF）/ 2026-09（官网） | 770B A49B（+MTP 10B） | **Gated MLA + DSA**（top-2048 + IndexCache 跨层索引复用）+ 256+1 专家 + iHC 残差 + 1M 上下文 |
 | Hy 生态衍生 | 2026-07~10 | Hy-MT2 / Memory / SimulMT / Nomas（30B-A3B 级） | 翻译 / 长期记忆写入 / 同传等专用模型，独立产品线 |
+| [Hy4](/hunyuan/hy4/) | 2026-11-04 发布，11-20 开放权重 | 文本主干 770B A49B | 延续预览版文本主干，加入视觉编码器，投机解码改为五层 DFly2 |
+| [Hy4 flash](/hunyuan/hy4-flash/) | 2026-11-16 发布，11-18 宣布开放权重 | 模型卡约 220B（含 Engram），约 12B 激活 | 12 层 IndexPool + 30 层 SWA，512 路由专家 Top-16 + 1 共享，Engram 与 DFly2 |
 
 > 视觉 / 视频 / 3D 线（HunyuanVideo、HunyuanImage、Hunyuan3D 等）不在本库收录范围。
 
 ## 架构特征速览
 
-- **Attention**：GQA（Large 叠加 CLA → Hy3 仍是 64Q/8KV + QK-Norm，KV 320 KiB/token）→ Hy4 一步到位 `use_mla + use_dsa`：每 5 层一个 full indexer、其余层共享（`indexer_types`），Gated MLA（fp32 elementwise 门控 + learnable sink），KV 降到 ≈88–95 KiB/token（**3.4× 压缩**），细节见模型页。
-- **MoE**：细粒度 + sigmoid + bias 路由贯穿（Hy3：192+1 Top-8 dim 1536，scaling 2.826；Hy4：256+1 Top-8 dim 2048，scaling 2.827——与 Kimi-K2 几乎同值）；config 无 `e_score_correction_bias`。
-- **残差**：Hy3 常规加法；Hy4 用 iHC（4 条并行残差流）替代。
-- **长上下文**：Hy3 原生 256K → Hy4 原生 1M。
+- **Attention**：Hy3 使用 GQA。Hy4 正式版与预览版都采用 Gated MLA + DSA，第 0、1 层计算索引，此后每隔 4 层计算一次，其他层复用。Hy4 flash 在 12 层做长程稀疏检索，其余 30 层使用 512-token 滑窗。
+- **MoE**：Hy3 为 192 路由专家 Top-8 + 1 共享，Hy4 为 256 Top-8 + 1 共享，Hy4 flash 为 LatentMoE 512 Top-16 + 1 共享。
+- **残差与上下文**：Hy4 系列使用四路 iHC。上下文从 Hy3 的 256K 扩展到 Hy4 系列的 1M。
 
 ## 已收录页面
 
 - [Hy3](/hunyuan/hy3/)
 - [Hy4-preview](/hunyuan/hy4-preview/)
+- [Hy4](/hunyuan/hy4/)
+- [Hy4 flash](/hunyuan/hy4-flash/)

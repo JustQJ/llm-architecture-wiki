@@ -511,5 +511,75 @@
       "GB": 1561.3,
       "files": 96
     }
+  ],
+  "qwen4-35b-a3b": [
+    {
+      "repo": "Qwen/Qwen4-35B-A3B",
+      "status": "OK",
+      "dtype": "BF16",
+      "safetensors_bytes": 113646722552,
+      "GB": 113.6,
+      "files": 33
+    },
+    {
+      "repo": "Qwen/Qwen4-35B-A3B-FP8",
+      "status": "OK",
+      "dtype": "FP8",
+      "safetensors_bytes": 60165780266,
+      "GB": 60.2,
+      "files": 33
+    }
+  ],
+  "hy4": [
+    {
+      "repo": "tencent/Hy4",
+      "status": "OK",
+      "dtype": "BF16",
+      "safetensors_bytes": 1548929907774,
+      "GB": 1548.9,
+      "files": 245
+    },
+    {
+      "repo": "tencent/Hy4-FP8",
+      "status": "OK",
+      "dtype": "FP8",
+      "safetensors_bytes": 786309705006,
+      "GB": 786.3,
+      "files": 245
+    },
+    {
+      "repo": "tencent/Hy4-base",
+      "status": "OK",
+      "dtype": "BF16",
+      "safetensors_bytes": 1542346970468,
+      "GB": 1542.3,
+      "files": 280
+    }
+  ],
+  "hy4-flash": [
+    {
+      "repo": "tencent/Hy4-flash",
+      "status": "OK",
+      "dtype": "BF16",
+      "safetensors_bytes": 440521065214,
+      "GB": 440.5,
+      "files": 148
+    },
+    {
+      "repo": "tencent/Hy4-flash-FP8",
+      "status": "OK",
+      "dtype": "FP8",
+      "safetensors_bytes": 287073390118,
+      "GB": 287.1,
+      "files": 148
+    },
+    {
+      "repo": "tencent/Hy4-flash-base",
+      "status": "OK",
+      "dtype": "BF16",
+      "safetensors_bytes": 438829681356,
+      "GB": 438.8,
+      "files": 139
+    }
   ]
 }

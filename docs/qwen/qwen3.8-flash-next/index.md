@@ -80,6 +80,8 @@ Muon 与 AdamW 按权重类别分别使用；基于重拟合 scaling law 取消�
 
 ## 演进
 
+[Qwen4-35B-A3B](/qwen/qwen4-35b-a3b/) 将这套预览架构用于 Qwen4 的首个开放权重型号。
+
 | 对比对象 | 主要差异 |
 | --- | --- |
 | [Qwen3.5 / 3.8](/qwen/qwen3.5/) | Gated Attention（全注意力）→ **QSA**（块稀疏，budget 2048 token）；单残差流 → **Gated Residual 4 分支**；新增 n-gram embedding 与 Muon 配方 |

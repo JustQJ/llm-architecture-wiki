@@ -144,6 +144,21 @@
       "alias": "kimi-k3.1-pro",
       "repo": "moonshotai/Kimi-K3.1-Pro",
       "series": "Kimi-K3"
+    },
+    {
+      "alias": "qwen4-35b-a3b",
+      "repo": "Qwen/Qwen4-35B-A3B",
+      "series": "Qwen4"
+    },
+    {
+      "alias": "hy4",
+      "repo": "tencent/Hy4",
+      "series": "Hunyuan-Hy"
+    },
+    {
+      "alias": "hy4-flash",
+      "repo": "tencent/Hy4-flash",
+      "series": "Hunyuan-Hy"
     }
   ]
 }
