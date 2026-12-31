@@ -29,6 +29,7 @@ REPO_MAP = {
     "glm-5.1": ["zai-org/GLM-5.1", "zai-org/GLM-5.1-FP8"],
     "glm-5.2": ["zai-org/GLM-5.2", "zai-org/GLM-5.2-FP8"],
     "glm-5.3": ["zai-org/GLM-5.3", "zai-org/GLM-5.3-BF16"],
+    "glm-5.4": ["zai-org/GLM-5.4", "zai-org/GLM-5.4-BF16", "zai-org/GLM-5.4-FP8"],
     "glm-5.3-flash": ["zai-org/GLM-5.3-Flash", "zai-org/GLM-5.3-Flash-BF16"],
     "qwen3.5-397b-a17b": ["Qwen/Qwen3.5-397B-A17B", "Qwen/Qwen3.5-397B-A17B-FP8", "Qwen/Qwen3.5-397B-A17B-GPTQ-Int4"],
     "qwen3.5-122b-a10b": ["Qwen/Qwen3.5-122B-A10B", "Qwen/Qwen3.5-122B-A10B-FP8", "Qwen/Qwen3.5-122B-A10B-GPTQ-Int4"],
@@ -45,6 +46,7 @@ REPO_MAP = {
     "qwen4-35b-a3b": ["Qwen/Qwen4-35B-A3B", "Qwen/Qwen4-35B-A3B-FP8"],
     "hy4": ["tencent/Hy4", "tencent/Hy4-FP8", "tencent/Hy4-base"],
     "hy4-flash": ["tencent/Hy4-flash", "tencent/Hy4-flash-FP8", "tencent/Hy4-flash-base"],
+    "hy4.1-flash": ["tencent/Hy4.1-flash"],
 }
 
 

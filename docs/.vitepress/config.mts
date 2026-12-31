@@ -99,7 +99,8 @@ export default withMermaid(
               { text: 'GLM-4.5', link: '/glm/glm-4.5/' },
               { text: 'GLM-5.1', link: '/glm/glm-5.1/' },
               { text: 'GLM-5.2', link: '/glm/glm-5.2/' },
-              { text: 'GLM-5.3（含 Flash）', link: '/glm/glm-5.3/' }
+              { text: 'GLM-5.3（含 Flash）', link: '/glm/glm-5.3/' },
+              { text: 'GLM-5.4（Loop Transformer）', link: '/glm/glm-5.4/' }
             ]
           }
         ],
@@ -131,7 +132,8 @@ export default withMermaid(
               { text: 'Hunyuan Hy3', link: '/hunyuan/hy3/' },
               { text: 'Hunyuan Hy4-Preview', link: '/hunyuan/hy4-preview/' },
               { text: 'Hunyuan Hy4', link: '/hunyuan/hy4/' },
-              { text: 'Hunyuan Hy4 flash', link: '/hunyuan/hy4-flash/' }
+              { text: 'Hunyuan Hy4 flash', link: '/hunyuan/hy4-flash/' },
+              { text: 'Hunyuan Hy4.1 flash', link: '/hunyuan/hy4.1-flash/' }
             ]
           }
         ],

@@ -71,6 +71,11 @@
       "series": "GLM-5"
     },
     {
+      "alias": "glm-5.4",
+      "repo": "zai-org/GLM-5.4",
+      "series": "GLM-5"
+    },
+    {
       "alias": "glm-5.3-flash",
       "repo": "zai-org/GLM-5.3-Flash",
       "series": "GLM-5"
@@ -158,6 +163,11 @@
     {
       "alias": "hy4-flash",
       "repo": "tencent/Hy4-flash",
+      "series": "Hunyuan-Hy"
+    },
+    {
+      "alias": "hy4.1-flash",
+      "repo": "tencent/Hy4.1-flash",
       "series": "Hunyuan-Hy"
     }
   ]

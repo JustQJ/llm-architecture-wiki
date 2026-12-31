@@ -9,16 +9,17 @@
 | MHA | `2 × H × d` | 完整 K/V 各 H 份 | GLM-130B、Qwen1 |
 | MQA | `2 × d` | 所有 Q head 共享 1 份 KV | （过渡方案，少见） |
 | GQA | `2 × H_kv × d` | 分组共享 KV | Qwen3（4 KV head）、GLM-4.5（8）、Hunyuan Hy3（8）、MiniMax-M2/M3（4） |
-| MLA | `kv_lora_rank + qk_rope_head_dim`（latent） | K/V 压缩进单一 latent 向量 | DeepSeek-V3 / Kimi-K2（576）、GLM-5（576）、Hunyuan Hy4（576） |
+| MLA | `kv_lora_rank + qk_rope_head_dim`（latent） | K/V 压缩进单一 latent 向量 | DeepSeek-V3 / Kimi-K2（576）、GLM-5.4（576）、Hunyuan Hy4（576） |
 | **MLA 不吸收（K3 式）** | `(d_k + d_v) × H`（per-head 展开） | 放弃权重吸收，cache 直接存展开 K/V | Kimi-K3（30,720/层/token） |
 | **单流 KV（V4 式）** | `1 × 512`（+ 分组低秩 O 侧） | 一份 512 维共享 KV 流 + CSA/HCA/SWA 层型 | DeepSeek-V4-Pro/Flash |
-| DSA / NSA / MSA / QSA | 同底座（MLA/GQA），**计算稀疏化** | indexer 选 top-k token/block 参与注意力 | DeepSeek-V3.2/V4、GLM-5、Hy4、MiniMax-M3、Qwen4（QSA）、Hy4 flash（IndexPool） |
+| DSA / NSA / MSA / QSA | 同底座（MLA/GQA），**计算稀疏化** | indexer 选 top-k token/block 参与注意力 | DeepSeek-V3.2/V4、GLM-5.4、Hy4、MiniMax-M3、Qwen4（QSA）、Hy4 flash（IndexPool） |
 | 线性注意力 | 固定大小 state（与序列长度无关） | RNN 式状态递推 | Qwen3.5/3.8/4（GDN）、Kimi-K3（KDA）、GLM-5.3-Flash（KDA） |
 
 以 2026-10 旗舰为例（BF16 口径，全模型每 token，混合模型另计固定 state）：
 
 - [Qwen3.8-2.4T-A95B](/qwen/qwen3.8/)：3:1 混合 → ≈92 KiB/token **+ 276 MiB 固定 state**（同级 235B 全 GQA 的 1/6）
 - [GLM-5.3](/glm/glm-5.3/)：MLA 576 × 78 层 → ≈88 KiB/token
+- [GLM-5.4](/glm/glm-5.4/)：基础 MLA 576 × 78 层 → ≈87.75 KiB/token；Loop 第二遍额外采用 128-token 局部窗口
 - [Hunyuan Hy4-preview](/hunyuan/hy4-preview/)：≈88 KiB + DSA 索引缓存 ≈95 KiB（FP8 口径）
 - [MiniMax-M3](/minimax/minimax-m3/)：GQA 4 head × 60 层 → 120 KiB/token（1M token ≈114 GB）
 - [Kimi-K3](/kimi/kimi-k3/)：**不吸收 MLA → 1.41 MiB/token**（K2 的 ~21×）+ KDA 固定 221.6 MiB——用 KV 换 kernel 简化的极端样本
@@ -45,7 +46,7 @@ flowchart LR
 | --- | --- | --- | --- |
 | **token 级**（DSA 原教旨） | 每 query 选 top-k 单 token（2048→512 递减） | DeepSeek-V3.2（64×128）、GLM-5（32×128）、Hy4（IndexCache） | 小 MLP + RoPE，全层共享头 |
 | **块级**（MSA/QSA/IndexPool） | 选 top-k 个 token 块 | MiniMax-M3（Top-16×128）、[Qwen4](/qwen/qwen4-35b-a3b/) 与 [Hy4 flash](/hunyuan/hy4-flash/)（Top-512×4） | QSA 使用块内 key 均值，IndexPool 使用门控池化 |
-| **层间复用**（IndexShare/CSA2） | 全索引层计算 top-k，中间层复用 | GLM-5.2（每 4 层）、[Hy4](/hunyuan/hy4/)（第 0、1 层，此后每隔 4 层）、V4.1（CSA2 Full/Reindex/Reuse 三模式） | 同一索引选择供多层使用 |
+| **层间复用**（IndexShare/CSA2） | 全索引层计算 top-k，中间层复用 | GLM-5.2 / GLM-5.4（每 4 层）、[Hy4](/hunyuan/hy4/)（第 0、1 层，此后每隔 4 层）、V4.1（CSA2 Full/Reindex/Reuse 三模式） | 同一索引选择供多层使用 |
 
 Qwen4-35B-A3B 用 **30 层 GDN + 10 层 QSA** 兼顾固定大小的递推状态与长程检索。Hy4 flash 用 **30 层 512-token 滑窗 + 12 层 IndexPool**，由滑窗层处理局部依赖、稀疏层处理长程检索。[Qwen4-35B-A3B](/qwen/qwen4-35b-a3b/) · [Hy4 flash](/hunyuan/hy4-flash/)
 

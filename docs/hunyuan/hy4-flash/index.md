@@ -1,5 +1,7 @@
 # Hunyuan Hy4 flash
 
+当前开放权重迭代见 [Hunyuan Hy4.1 flash](/hunyuan/hy4.1-flash/)。本页保留 Hy4 flash 的早期模型条目，便于对照版本差异。
+
 混元第四代轻量多模态 MoE，2026-11-16 发布，11-18 宣布开放权重。与 [Hy4 正式版](/hunyuan/hy4/) 相比，flash 用 **IndexPool 稀疏注意力 + 滑窗注意力** 把长程检索集中在少数层，并引入 **LatentMoE + Engram**。[腾讯发布公告] · [官方模型卡]
 
 ## 规格总览

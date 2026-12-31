@@ -36,7 +36,7 @@ features:
     link: /minimax/
   - icon: 🌊
     title: Hunyuan（腾讯）
-    details: Hy4 正式版加入视觉和 DFly2，Hy4 flash 采用 IndexPool + 滑窗、LatentMoE 与 Engram
+    details: Hy4.1 flash 采用 IndexPool + 滑窗、LatentMoE、iHC、Engram 与 DFly2.1
     link: /hunyuan/
   - icon: 🧩
     title: Attention 变体

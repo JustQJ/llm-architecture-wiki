@@ -33,6 +33,7 @@ flowchart LR
 | --- | --- | --- | --- | --- | --- | --- |
 | [Qwen3.5-397B-A17B](/qwen/qwen3.5/) | 512 | 10 | 1（**门控**） | softmax + 归一化（延续） | BF16 | 共享专家带 `sigmoid(gate)` 独立门控；[3.8-2.4T](/qwen/qwen3.8/) 同构放大 |
 | [GLM-5.3](/glm/glm-5.3/) | 256 | 8 | 1 | sigmoid + bias（延续） | BF16（router fp32） | 与 4.5 相同；5.3-Flash 为 288+1 |
+| [GLM-5.4](/glm/glm-5.4/) | 256 | 8 | 1 | sigmoid + bias（`noaux_tc`） | MXFP8 主仓（router fp32） | 3 Dense + 75 sparse；Loop 中两次访问可重新路由 |
 | [Kimi-K3](/kimi/kimi-k3/) | **896** | **16** | **2** | sigmoid + noaux_tc | **MXFP4** | **LatentMoE**：共享投影把路由专家放进 3584 维 latent 空间（每专家 33M） |
 | [MiniMax-M3](/minimax/minimax-m3/) | 128 | 4 | 1 | sigmoid + bias | BF16（M3.1 QAT MXFP8） | **反转细粒度趋势**：少而宽（专家 dim 3072） |
 | [Hunyuan Hy3](/hunyuan/hy3/) | 192 | 8 | 1 | sigmoid + bias | BF16（另有 FP8 版） | scaling 2.826 |

@@ -247,6 +247,32 @@
       "files": 282
     }
   ],
+  "glm-5.4": [
+    {
+      "repo": "zai-org/GLM-5.4",
+      "status": "OK",
+      "dtype": "MXFP8",
+      "safetensors_bytes": 780238652828,
+      "GB": 780.2,
+      "files": 282
+    },
+    {
+      "repo": "zai-org/GLM-5.4-BF16",
+      "status": "OK",
+      "dtype": "BF16",
+      "safetensors_bytes": 1507980161084,
+      "GB": 1508.0,
+      "files": 282
+    },
+    {
+      "repo": "zai-org/GLM-5.4-FP8",
+      "status": "OK",
+      "dtype": "FP8",
+      "safetensors_bytes": 756945709348,
+      "GB": 756.9,
+      "files": 142
+    }
+  ],
   "glm-5.3-flash": [
     {
       "repo": "zai-org/GLM-5.3-Flash",
@@ -580,6 +606,16 @@
       "safetensors_bytes": 438829681356,
       "GB": 438.8,
       "files": 139
+    }
+  ],
+  "hy4.1-flash": [
+    {
+      "repo": "tencent/Hy4.1-flash",
+      "status": "OK",
+      "dtype": "BF16",
+      "safetensors_bytes": 440534097179,
+      "GB": 440.5,
+      "files": 132
     }
   ]
 }
